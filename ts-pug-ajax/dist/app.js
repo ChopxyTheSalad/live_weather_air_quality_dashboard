@@ -19,21 +19,22 @@ form.addEventListener('submit', async (e) => {
         }
         const { name, country, latitude, longitude } = geoData.results[0];
         const [weatherRes, aqiRes] = await Promise.all([
-            fetch(`https://api.open-meteo.com/v1/forecast?Latitude=${latitude}&longitude=${longitude}¤t=temperature_2m,wind_speed_10m`),
-            fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${latitude}&longitude=${longitude}¤t=us_aqi,pm2_5`)
+            fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m`),
+            fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${latitude}&longitude=${longitude}&current=us_aqi,pm2_5`)
         ]);
         const weatherData = await weatherRes.json();
         const aqiData = await aqiRes.json();
         document.getElementById('city-name').textContent = `${name}, ${country}`;
         document.getElementById('temperature').textContent = `${weatherData.current.temperature_2m}℃`;
         document.getElementById('wind-speed').textContent = `Wind: ${weatherData.current.wind_speed_10m} km/h`;
-        document.getElementById('us_aqi').textContent = `${aqiData.current.us_aqi} US AQI`;
+        document.getElementById('aqi-value').textContent = `${aqiData.current.us_aqi} US AQI`;
         document.getElementById('pm25').textContent = `PM2.5: ${aqiData.current.pm2_5} μg/m³`;
         statusMsg.textContent = '';
         dashboard.classList.remove('d-none');
     }
     catch (error) {
-        statusMsg.textContent = 'Network error while fetching data.';
-        console.error(error);
+        statusMsg.textContent =
+            error instanceof Error ? `Fetch failed: ${error.message}` : 'Network error while fetching data.';
+        console.error('Detailed fetch error:', error);
     }
 });

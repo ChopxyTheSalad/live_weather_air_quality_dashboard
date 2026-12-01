@@ -9,8 +9,8 @@ html(lang="en")
     header.container.py-4.text-center
       h1 Live Weather & Air Quality Dashboard
       form#search-form.d-flex.justify-content-center.gap-2.mt-3
-      input#city-input.form-control.w-50(type="text" paceholder="Enter city (e.g., Colombo, Tokyo)..." required)
-      button.btn.btn-primary(type="submit") Search 
+        input#city-input.form-control.w-50(type="text" placeholder="Enter city (e.g., Colombo, Tokyo)..." required)
+        button.btn.btn-primary(type="submit") Search 
 
     main.container.my-4
       p#status-msg.text-center.text-warning
@@ -26,4 +26,4 @@ html(lang="en")
             h2 Air Quality Index
             h3#aqi-value.display-4 --
             p#pm25 PM2.5: -- μg/m³
-    script(src="./app.js")
+    script(type="module" src="./app.js")

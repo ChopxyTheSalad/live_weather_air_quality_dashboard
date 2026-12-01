@@ -9,9 +9,10 @@
   <body class="bg-dark text-light"> 
     <header class="container py-4 text-center">
       <h1>Live Weather & Air Quality Dashboard</h1>
-      <form class="d-flex justify-content-center gap-2 mt-3" id="search-form"></form>
-      <input class="form-control w-50" id="city-input" type="text" paceholder="Enter city (e.g., Colombo, Tokyo)..." required>
-      <button class="btn btn-primary" type="submit">Search </button>
+      <form class="d-flex justify-content-center gap-2 mt-3" id="search-form">
+        <input class="form-control w-50" id="city-input" type="text" placeholder="Enter city (e.g., Colombo, Tokyo)..." required>
+        <button class="btn btn-primary" type="submit">Search </button>
+      </form>
     </header>
     <main class="container my-4">
       <p class="text-center text-warning" id="status-msg"></p>
@@ -32,6 +33,6 @@
         </div>
       </section>
     </main>
-    <script src="./app.js"></script>
+    <script type="module" src="./app.js"></script>
   </body>
 </html>
