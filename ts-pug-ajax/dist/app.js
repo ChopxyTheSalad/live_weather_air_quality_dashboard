@@ -1,23 +1,39 @@
 "use strict";
-const loadBtn = document.getElementById("load-btn");
-const output = document.getElementById("output");
-async function fetchUsers() {
-    if (!output)
+const form = document.getElementById('search-form');
+const cityInput = document.getElementById('city-input');
+const statusMsg = document.getElementById('status-msg');
+const dashboard = document.getElementById('dashboard');
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const city = cityInput.value.trim();
+    if (!city)
         return;
-    output.innerHTML = "<li>Loading...</li>";
+    statusMsg.textContent = 'Fetching live meteorological data...';
+    dashboard.classList.add('d-none');
     try {
-        const response = await fetch("https://jsonplaceholder.typicode.com/users");
-        if (!response.ok) {
-            throw new Error(`HTTP error: ${response.status}`);
+        const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`);
+        const geoData = await geoRes.json();
+        if (!geoData.results || geoData.results.length === 0) {
+            statusMsg.textContent = 'City not found. Try another search.';
+            return;
         }
-        const users = await response.json();
-        output.innerHTML = users
-            .map((user) => `<li><strong>${user.name}</strong> (${user.email})</li>`)
-            .join("");
+        const { name, country, latitude, longitude } = geoData.results[0];
+        const [weatherRes, aqiRes] = await Promise.all([
+            fetch(`https://api.open-meteo.com/v1/forecast?Latitude=${latitude}&longitude=${longitude}¤t=temperature_2m,wind_speed_10m`),
+            fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${latitude}&longitude=${longitude}¤t=us_aqi,pm2_5`)
+        ]);
+        const weatherData = await weatherRes.json();
+        const aqiData = await aqiRes.json();
+        document.getElementById('city-name').textContent = `${name}, ${country}`;
+        document.getElementById('temperature').textContent = `${weatherData.current.temperature_2m}℃`;
+        document.getElementById('wind-speed').textContent = `Wind: ${weatherData.current.wind_speed_10m} km/h`;
+        document.getElementById('us_aqi').textContent = `${aqiData.current.us_aqi} US AQI`;
+        document.getElementById('pm25').textContent = `PM2.5: ${aqiData.current.pm2_5} μg/m³`;
+        statusMsg.textContent = '';
+        dashboard.classList.remove('d-none');
     }
     catch (error) {
-        const message = error instanceof Error ? error.message : "Request failed";
-        output.innerHTML = `<li>Error: ${message}</li>`;
+        statusMsg.textContent = 'Network error while fetching data.';
+        console.error(error);
     }
-}
-loadBtn?.addEventListener("click", fetchUsers);
+});
