@@ -3,12 +3,35 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TS + Pug + AJAX</title>
+    <title>Live Weather & Air Quality Dashboard </title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   </head>
-  <body>
-    <h1>Users</h1>
-    <button id="load-btn" type="button">Fetch Data</button>
-    <ul id="output"></ul>
-    <script type="module" src="./app.js"></script>
+  <body class="bg-dark text-light"> 
+    <header class="container py-4 text-center">
+      <h1>Live Weather & Air Quality Dashboard</h1>
+      <form class="d-flex justify-content-center gap-2 mt-3" id="search-form"></form>
+      <input class="form-control w-50" id="city-input" type="text" paceholder="Enter city (e.g., Colombo, Tokyo)..." required>
+      <button class="btn btn-primary" type="submit">Search </button>
+    </header>
+    <main class="container my-4">
+      <p class="text-center text-warning" id="status-msg"></p>
+      <section class="row g-4 d-none" id="dashboard"> 
+        <div class="col-md-6">
+          <div class="card bg-secondary text-light p-4">
+            <h2 id="city-name">--</h2>
+            <h3 class="display-4" id="temperature">--°C</h3>
+            <p id="wind-speed">Wind: -- km</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card bg-secondary text-light p-4">
+            <h2>Air Quality Index</h2>
+            <h3 class="display-4" id="aqi-value">--</h3>
+            <p id="pm25">PM2.5: -- μg/m³</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="./app.js"></script>
   </body>
 </html>
